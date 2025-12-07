@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Посмотреть имя</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="title-wrap">
+      <h1 class="title">Посмотреть имя</h1>
+      <p class="subtitle">Узнайте два случайных праздничных имени</p>
+    </header>
+
+    <section class="card">
+      <label for="nameInput" class="label">Введите ваше имя</label>
+      <div class="controls">
+        <input id="nameInput" class="input" placeholder="Введите ваше имя" autocomplete="off" />
+        <button id="showBtn" class="btn" disabled>Посмотреть</button>
+      </div>
+      <p id="error" class="error" aria-live="polite"></p>
+
+      <div id="result" class="result" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">С наступающим! ❄️</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

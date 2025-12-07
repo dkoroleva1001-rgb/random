@@ -1,0 +1,49 @@
+name: Update README with Pages URL
+
+on:
+  push:
+    branches:
+      - gh-pages
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout `main` branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Prepare Pages URL
+        id: prep
+        run: |
+          echo "PAGES_URL=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> $GITHUB_ENV
+
+      - name: Update README.md (replace marker or append)
+        run: |
+          FILE=README.md
+          echo "Using PAGES_URL=$PAGES_URL"
+          if [ -f "$FILE" ]; then
+            if grep -q "<!-- PAGES_URL -->" "$FILE"; then
+              # replace marker with URL
+              sed -i "s|<!-- PAGES_URL -->|$PAGES_URL|g" "$FILE"
+            else
+              # append a short line with the URL if marker not present
+              echo -e "\n\nSite: $PAGES_URL" >> "$FILE"
+            fi
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$FILE"
+            if git diff --staged --quiet; then
+              echo "No changes to commit"
+            else
+              git commit -m "chore: update README with GitHub Pages URL"
+              git push origin main
+            fi
+          else
+            echo "README.md not found, skipping"
+          fi
